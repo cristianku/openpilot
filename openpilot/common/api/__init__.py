@@ -1,5 +1,7 @@
 from openpilot.common.api.comma_connect import API_HOST as API_HOST, CommaConnectApi
 
+__all__ = ["API_HOST", "Api", "api_get", "get_key_pair"]
+
 
 class Api:
   def __init__(self, dongle_id):
