@@ -139,3 +139,15 @@ sections:
       key: DisableUpdates
       equals: true
     - $ref: '#/macros/advanced_only'
+  - key: UsbDriveBackup
+    widget: toggle
+    title: Back Up Drives to USB
+    description: Copy completed road and wide videos and logs to an ext4 USB drive, even while driving. Pauses when full. Turn off and wait for copying to stop before unplugging.
+    enablement:
+    - $ref: '#/macros/offroad'
+  - key: RecordRoadFullResolution
+    widget: toggle
+    title: Record Road at Full Resolution
+    description: fcamera is written at 2688x1520 instead of 1344x760, about twice the disk. Applies from the next drive.
+    enablement:
+    - $ref: '#/macros/offroad'
