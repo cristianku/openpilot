@@ -1,3 +1,5 @@
+import time
+
 import numpy as np
 
 from opendbc.car.honda.interface import CarInterface
@@ -12,6 +14,14 @@ from openpilot.selfdrive.controls.radard import KalmanParams, RADAR_TO_CAMERA, T
 from openpilot.selfdrive.modeld.constants import ModelConstants
 
 LEAD_STEPS = (np.asarray(ModelConstants.LEAD_T_IDXS) / DT_MDL).astype(int)
+
+
+class ManeuverSubMaster(dict):
+  # The messages of one step, with the alive flags and receive times the planner's speed limit resolver reads from a SubMaster
+  def __init__(self, msgs):
+    super().__init__(msgs)
+    self.alive = dict.fromkeys(msgs, True)
+    self.recv_time = dict.fromkeys(msgs, time.monotonic())
 
 
 class Maneuver:
@@ -94,7 +104,7 @@ class Maneuver:
 
     # Model requests more acceleration so the lead policy must handle slowdowns.
     model.action.desiredAcceleration = float(self.a_ego[i] + 0.5)
-    return {
+    return ManeuverSubMaster({
       'radarState': radar,
       'modelV2': model,
       'carState': car.CarState(vEgo=v_ego, standstill=v_ego < 0.01, vCruise=float(self.v_cruise[i] * CV.MS_TO_KPH)),
@@ -105,7 +115,7 @@ class Maneuver:
       'carStateSP': custom.CarStateSP(),
       'liveMapDataSP': custom.LiveMapDataSP(),
       'gpsLocation': log.GpsLocationData(),
-    }
+    })
 
   def _step(self, i):
     self.planner.update(self._make_messages(i))

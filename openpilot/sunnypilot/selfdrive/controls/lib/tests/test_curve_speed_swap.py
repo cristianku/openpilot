@@ -15,7 +15,7 @@ from openpilot.sunnypilot.selfdrive.controls.lib.longitudinal_planner import Lon
 
 
 def _planner(vision_enabled: bool, openpilot_longitudinal: bool):
-  return SimpleNamespace(scc=SimpleNamespace(vision=SimpleNamespace(enabled=vision_enabled)),
+  return SimpleNamespace(sla=SimpleNamespace(smartspeed=False), scc=SimpleNamespace(vision=SimpleNamespace(enabled=vision_enabled)),
                          openpilot_longitudinal=openpilot_longitudinal, curve_speed=CurveSpeed(DT_MDL), dt=DT_MDL)
 
 
